@@ -12,7 +12,6 @@ export function wideLayoutSvg(p) {
     '<rect width="1080" height="1012" fill="'+p.base+'"/><rect width="1080" height="1012" fill="url(#ambient)"/>',
     '<path d="M497 -12Q865 -8 1092 88V151Q932 28 497 -12Z" fill="url(#ribbon)"/>',
     '<g fill="none" stroke="url(#corner)" stroke-linecap="round"><path d="M40 83V60Q40 38 62 38H89" stroke-width="8"/><path d="M566 400V360Q566 294 632 294H696" stroke-width="9"/><path d="M872 728H934Q994 728 994 668V620" stroke-width="9"/></g>',
-    '<path d="M116 355H207" stroke="'+end+'" stroke-width="7" stroke-linecap="round"/>',
     '<path d="M0 325L55 267M0 354L55 296M0 383L55 325M0 412L55 354M0 441L55 383" fill="none" stroke="url(#corner)" stroke-width="8"/>',
     '<path d="M0 489L57 432V461L0 518Z" fill="'+start+'"/>',
     '<path d="M1080 379V468L963 587V497Z" fill="url(#corner)"/><path d="M1080 468V514L965 631V585Z" fill="url(#ribbon)"/>',

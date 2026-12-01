@@ -2,6 +2,7 @@
 import { palettes, icons } from './card-palettes.js';
 import { artAssets } from './card-art-assets.js';
 import { eighthArtwork } from './eighth-artwork.js';
+import { socialBottomRibbonImage } from './social-bottom-ribbon.js';
 import { wideLayoutSvg } from './wide-layout.js';
 import { szabistBackLogo } from './partner-logo.js';
 
@@ -40,11 +41,18 @@ function sourceArtwork(uri,side,index) {
   const gap=PORTRAIT_GAP, cut=side==='back'?(index===7?340:245):210;
   // Restore the plain background over the old baked logo, sampling a clean strip above it.
   const partner=side==='back'?'<svg x="72" y="758" width="220" height="94" viewBox="72 754 220 1" preserveAspectRatio="none">'+image(uri,0,0,638,982)+'</svg>'+szabistBackLogo(74,765,216,84):'';
-  return '<defs><clipPath id="top"><rect width="638" height="'+cut+'"/></clipPath><clipPath id="bottom"><rect y="'+cut+'" width="638" height="'+(982-cut)+'"/></clipPath></defs>'+image(uri,0,0,638,982,'clip-path="url(#top)"')+'<svg y="'+cut+'" width="638" height="'+gap+'" viewBox="0 '+(cut-1)+' 638 1" preserveAspectRatio="none">'+image(uri,0,0,638,982)+'</svg><g transform="translate(0 '+gap+')">'+image(uri,0,0,638,982,'clip-path="url(#bottom)"')+partner+'</g>';
+  // The original front header is baked into the bitmap. Replace only that region
+  // with a clean background sample and a smaller, lower live SVG header.
+  const header=side==='front'?'<svg width="638" height="210" viewBox="0 209 638 1" preserveAspectRatio="none">'+image(uri,0,0,638,982)+'</svg><g transform="translate(0 19)">'+image(artAssets.shield,84,62,124,137)+'<path d="M237 76V180" stroke="#f8f8fc" stroke-width="3" stroke-linecap="round"/><g font-family="Arial,sans-serif" font-size="26" font-weight="600" fill="#f8f8fc"><text x="258" y="99">Microsoft Learn</text><text x="258" y="131">Student Ambassadors</text><text x="258" y="169" font-weight="700" fill="'+palettes[index].head+'">SZABIST ISLAMABAD</text></g></g>':image(uri,0,0,638,982,'clip-path="url(#top)"');
+  return '<defs><clipPath id="top"><rect width="638" height="'+cut+'"/></clipPath><clipPath id="bottom"><rect y="'+cut+'" width="638" height="'+(982-cut)+'"/></clipPath></defs><svg y="'+cut+'" width="638" height="'+gap+'" viewBox="0 '+(cut-1)+' 638 1" preserveAspectRatio="none">'+image(uri,0,0,638,982)+'</svg><g transform="translate(0 '+gap+')">'+image(uri,0,0,638,982,'clip-path="url(#bottom)"')+partner+'</g>'+header;
 }
 function livePill(p, y) {
   // Fully cover the original baked pill, including its label. Reuse supplied SVG team icons.
   return '<rect x="125" y="'+y+'" width="392" height="63" rx="31.5" fill="'+p.base+'"/><rect x="135" y="'+(y+4)+'" width="365" height="55" rx="27.5" fill="url(#pill)" stroke="'+(p.text)+'" stroke-width="2"/><svg x="151" y="'+(y+15)+'" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+p.text+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[p.icon[0]].replace(/#fff/g,p.text)+'</svg>';
+}
+function socialBottomRibbon() {
+  // Reuse the actual purple ribbon from the supplied Events & Operations front.
+  return image(socialBottomRibbonImage,0,954+PORTRAIT_GAP,638,28);
 }
 function lightArtwork(p,side) {
   const g=artAssets.geometry[p.index], gap=PORTRAIT_GAP;
@@ -60,5 +68,5 @@ function lightArtwork(p,side) {
 export function portraitArtwork(team, theme='dark', side='front') {
   const p=paletteFor(team,theme), h=1700/PORTRAIT_SCALE;
   if(p.index===7) return eighthArtwork({shield:artAssets.shield,building:artAssets.building,partners:artAssets.back[0],back:side==='back',height:h});
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1700" viewBox="0 0 638 '+h+'"><defs><linearGradient id="pill"><stop stop-color="'+(theme==='light'?p.pale:p.pillA)+'"/><stop offset="1" stop-color="'+(theme==='light'?'#ffffff':p.pillB)+'"/></linearGradient></defs>'+(theme==='light'?lightArtwork(p,side):sourceArtwork(artAssets[side][p.index],side,p.index))+(side==='front'?livePill(p,705+PORTRAIT_GAP):'')+'</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1700" viewBox="0 0 638 '+h+'"><defs><linearGradient id="pill"><stop stop-color="'+(theme==='light'?p.pale:p.pillA)+'"/><stop offset="1" stop-color="'+(theme==='light'?'#ffffff':p.pillB)+'"/></linearGradient></defs>'+(theme==='light'?lightArtwork(p,side):sourceArtwork(artAssets[side][p.index],side,p.index))+(side==='front'&&p.index===4&&theme!=='light'?socialBottomRibbon():'')+(side==='front'?livePill(p,705+PORTRAIT_GAP):'')+'</svg>';
 }

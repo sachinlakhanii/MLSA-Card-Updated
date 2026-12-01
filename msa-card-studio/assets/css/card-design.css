@@ -5,9 +5,9 @@
 .kcard.light{--k-mu:#43566d;--k-bg:#f8fafc}
 .card-wide{height:1012px}.card-badge{height:1700px;display:none;border-radius:28px}
 .design-art{position:absolute;inset:0;width:1080px;height:100%;display:block;pointer-events:none}
-.card-wide .design-header{position:absolute;left:98px;top:88px;display:flex;align-items:center;gap:18px}
-.design-header>img{width:148px;height:auto;flex:none}.design-divider{width:4px;height:144px;border-radius:2px;background:var(--design-text)}
-.design-title{font-size:34px;font-weight:600;line-height:1.1}.design-campus{margin-top:12px;font-size:35px;font-weight:700;line-height:1.1;color:var(--design-heading,var(--design-ink))}
+.card-wide .design-header{position:absolute;left:116px;top:150px;display:flex;align-items:center;gap:18px}
+.design-header>img{width:128px;height:auto;flex:none}.design-divider{width:4px;height:124px;border-radius:2px;background:var(--design-text)}
+.design-title{font-size:30px;font-weight:600;line-height:1.1}.design-campus{margin-top:10px;font-size:30px;font-weight:700;line-height:1.1;color:var(--design-heading,var(--design-ink))}
 .kcard .eyebrow{position:absolute;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:5px;color:var(--design-text)}
 .card-wide .eyebrow{left:112px;top:310px}
 .kcard .name,.kcard .role,.kcard .team{margin:0;font-family:Montserrat,Arial,sans-serif}
